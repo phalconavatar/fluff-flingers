@@ -7,7 +7,7 @@ A kid-friendly slingshot physics game. Fling round, fluffy Fluffs at wobbly towe
 - Big buttons, aiming dots, cheerful sounds and a mute button
 - Progress is saved in your browser
 
-**Play online:** LIVE_LINK
+**Play online:** https://phalconavatar.github.io/fluff-flingers/
 
 ## Play on your computer
 
