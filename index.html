@@ -129,6 +129,7 @@ const FLUFFS = {
   pip:  { name: 'Pip',  color: '#f783ac', dark: '#c2255c', belly: '#ffdeeb', r: 24, density: .005, factor: 2.2, hint: null },
   zip:  { name: 'Zip',  color: '#ffd43b', dark: '#e67700', belly: '#fff3bf', r: 22, density: .005, factor: 2.2, hint: 'Tap to ZOOM! ⚡' },
   tri:  { name: 'Trio', color: '#4dabf7', dark: '#1864ab', belly: '#d0ebff', r: 20, density: .005, factor: 2.0, hint: 'Tap to SPLIT! ✨' },
+  boom: { name: 'Boom', color: '#495057', dark: '#212529', belly: '#ffa8a8', r: 26, density: .005, factor: 1.6, hint: 'Tap to go BOOM! 💥' },
   bonk: { name: 'Bonk', color: '#9775fa', dark: '#5f3dc4', belly: '#e5dbff', r: 34, density: .007, factor: 3.6, hint: null },
 };
 
@@ -251,6 +252,71 @@ const LEVELS = [
       b.gloop(1300, t3, 24);
       b.gloop(1000, G, 24); const f = b.frame(1000, G, 140, 120, 'stone'); b.gloop(1000, f, 24);
   } },
+  { name: 'Boom Time!', fluffs: ['boom', 'boom', 'pip'], build(b) {
+      b.gloop(1150, G, 22); b.gloop(1250, G, 22); const t = b.frame(1200, G, 240, 110, 'stone');
+      b.gloop(1200, t, 24);
+      b.box(1400, G, 60, 'stone'); b.box(1400, G - 60, 60, 'stone'); b.gloop(1400, G - 120, 22);
+  } },
+  { name: 'Seesaw Snack', fluffs: ['pip', 'pip', 'zip'], build(b) {
+      b.box(1150, G, 50, 'stone'); b.plank(1150, G - 50, 360, 'wood');
+      b.gloop(1000, G - 72, 22); b.gloop(1300, G - 72, 22);
+      b.gloop(1440, G, 24);
+  } },
+  { name: 'Snowman Squad', fluffs: ['pip', 'zip', 'tri'], build(b) {
+      [[950, .7], [1200, 1], [1430, .7]].forEach(([x, k]) => {
+        const s1 = Math.round(100 * k), s2 = Math.round(80 * k), s3 = Math.round(60 * k);
+        b.box(x, G, s1, 'ice'); b.box(x, G - s1, s2, 'ice'); b.box(x, G - s1 - s2, s3, 'ice');
+        b.gloop(x, G - s1 - s2 - s3, Math.round(24 * k + 4));
+      });
+  } },
+  { name: 'Wooden Bridge', fluffs: ['pip', 'zip', 'tri'], build(b) {
+      for (const x of [950, 1350]) for (let k = 0; k < 3; k++) b.box(x, G - k * 60, 60, 'stone');
+      b.plank(1150, G - 180, 480, 'wood');
+      b.gloop(1100, G - 202, 22); b.gloop(1200, G - 202, 22);
+      b.gloop(1150, G, 26);
+      b.post(1470, G, 130, 'stone'); b.gloop(1530, G, 22);
+  } },
+  { name: 'Gloop Stairs', fluffs: ['pip', 'tri', 'zip', 'pip'], build(b) {
+      [950, 1100, 1250, 1400].forEach((x, i) => {
+        for (let k = 0; k <= i; k++) b.box(x, G - k * 60, 60, (i + k) % 2 ? 'ice' : 'wood');
+        b.gloop(x, G - (i + 1) * 60, 22);
+      });
+  } },
+  { name: 'Tall and Tippy', fluffs: ['zip', 'pip', 'pip'], build(b) {
+      b.gloop(1200, G, 24); let t = b.frame(1200, G, 160, 220, 'wood');
+      b.gloop(1200, t, 20); t = b.frame(1200, t, 100, 160, 'ice'); b.gloop(1200, t, 22);
+      b.gloop(1420, G, 22); b.post(1340, G, 140, 'wood');
+  } },
+  { name: 'Stone Sandwich', fluffs: ['tri', 'bonk', 'boom'], build(b) {
+      b.gloop(1200, G, 24); let t = b.frame(1200, G, 160, 90, 'stone');
+      b.gloop(1200, t, 22); t = b.frame(1200, t, 160, 90, 'ice', 'stone');
+      b.gloop(1200, t, 22); t = b.frame(1200, t, 120, 80, 'stone'); b.gloop(1200, t, 24);
+      b.gloop(980, G, 22);
+  } },
+  { name: 'Rock Box', fluffs: ['boom', 'bonk', 'pip'], build(b) {
+      b.gloop(1160, G, 22); b.gloop(1240, G, 22); const t = b.frame(1200, G, 222, 140, 'stone'); b.gloop(1200, t, 24);
+      b.gloop(1450, G, 22); const t2 = b.frame(1450, G, 120, 100, 'ice'); b.gloop(1450, t2, 22);
+  } },
+  { name: 'Cliff Hangers', fluffs: ['zip', 'boom', 'tri'], build(b) {
+      b.hill(1400, 520, 300);
+      b.gloop(1400, 520, 24); const t = b.frame(1400, 520, 200, 100, 'stone', 'wood'); b.gloop(1400, t, 22);
+      b.box(1080, G, 60, 'wood'); b.box(1080, G - 60, 60, 'wood'); b.gloop(1080, G - 120, 22);
+      b.gloop(1210, G, 22);
+  } },
+  { name: 'High Bridge', fluffs: ['tri', 'zip', 'bonk', 'pip'], build(b) {
+      b.hill(1000, 650, 100); b.hill(1300, 650, 100);
+      b.plank(1150, 650, 400, 'wood'); b.gloop(1100, 628, 22); b.gloop(1200, 628, 22);
+      b.gloop(1150, G, 24); b.box(1080, G, 50, 'ice'); b.box(1220, G, 50, 'ice');
+      b.gloop(1300, 628, 22);
+  } },
+  { name: "Gloop King's Throne", fluffs: ['boom', 'tri', 'zip', 'boom', 'bonk'], build(b) {
+      b.hill(1350, 680, 360);
+      b.gloop(1300, 680, 22); b.gloop(1400, 680, 22); let t = b.frame(1350, 680, 260, 120, 'stone');
+      b.gloop(1350, t, 24); t = b.frame(1350, t, 180, 100, 'wood', 'stone');
+      t = b.frame(1350, t, 120, 80, 'ice'); b.gloop(1350, t, 34);
+      for (let k = 0; k < 3; k++) b.box(1000, G - k * 60, 60, 'stone'); b.gloop(1000, G - 180, 22);
+      b.gloop(1120, G, 22);
+  } },
 ];
 
 // ---------- Save data ----------
@@ -307,6 +373,7 @@ const sfx = {
   win:     () => [523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.01, .3, 'triangle', .18, i * .13)),
   lose:    () => [440, 392, 330].forEach((f, i) => tone(f, f * .98, .3, 'triangle', .14, i * .18)),
   click:   () => tone(600, 900, .08, 'sine', .12),
+  boom:    () => { noise(.5, .6, 180); noise(.3, .35, 900); tone(160, 40, .45, 'sine', .3); },
 };
 
 // ---------- Canvas & scaling ----------
@@ -426,7 +493,26 @@ function useAbility() {
       Body.setVelocity(n, { x: v.x * cs - v.y * sn, y: v.x * sn + v.y * cs }); active.push(n);
     }
     burst(c.position.x, c.position.y, 14, ['#4dabf7', '#d0ebff', '#ffffff'], 4); sfx.split();
+  } else if (c.ftype === 'boom') {
+    abilityUsed = true; blast(c);
   }
+}
+// Boom goes off in a big confetti blast that shoves and cracks everything nearby.
+const BLAST_R = 170;
+function blast(c) {
+  const { x, y } = c.position;
+  for (const b of Composite.allBodies(world)) {
+    if (b === c || b.isStatic || b.dead) continue;
+    const dx = b.position.x - x, dy = b.position.y - y, d = Math.hypot(dx, dy);
+    if (d > BLAST_R) continue;
+    const k = 1 - d / BLAST_R, n = d || 1, push = 14 * k;
+    Body.setVelocity(b, { x: b.velocity.x + dx / n * push, y: b.velocity.y + dy / n * push - 3 * k });
+    if (b.kind !== 'fluff') hurt(b, 4 + 40 * k);
+  }
+  Composite.remove(world, c); active = active.filter(o => o !== c); spent = spent.filter(o => o !== c);
+  burst(x, y, 50, ['#ff922b', '#ffd43b', '#ff6b6b', '#ffffff', ...CONFETTI], 10);
+  particles.push({ ring: true, x, y, r: 20, life: 26 }, { ring: true, x, y, r: 50, life: 20 });
+  floatText(x, y - 40, 'BOOM!', '#e8590c'); sfx.boom();
 }
 
 // ---------- Simulation step ----------
@@ -444,6 +530,10 @@ function step() {
 
   if (state === 'flying') {
     turnT++;
+    if (current && current.ftype === 'boom' && !abilityUsed && active.includes(current)) {
+      if (current.hit) current.fuse = (current.fuse || 0) + 1;
+      if (current.fuse > 75) { abilityUsed = true; blast(current); }
+    }
     active = active.filter(c => {
       const off = c.position.x > W + 250 || c.position.x < -250 || c.position.y > H + 250;
       if (off) { Composite.remove(world, c); spent = spent.filter(s => s !== c); }
@@ -616,7 +706,15 @@ function drawFluff(x, y, ang, type, lx = 1, ly = 0) {
   const F = FLUFFS[type], r = F.r;
   ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
   ctx.fillStyle = F.color;
-  for (let i = -1; i <= 1; i++) { circle(i * r * .24, -r * .9 - (i ? 0 : r * .1), r * .22); ctx.fill(); }
+  if (type === 'boom') {
+    // a little fuse with a fizzing spark instead of a tuft
+    ctx.strokeStyle = '#8d5524'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, -r * .9); ctx.quadraticCurveTo(r * .1, -r * 1.35, r * .4, -r * 1.4); ctx.stroke();
+    const f = 1 + Math.sin(tick * .5) * .3;
+    ctx.fillStyle = '#ffd43b'; circle(r * .42, -r * 1.42, r * .16 * f); ctx.fill();
+    ctx.fillStyle = '#ff922b'; circle(r * .42, -r * 1.42, r * .08 * f); ctx.fill();
+    ctx.fillStyle = F.color;
+  } else for (let i = -1; i <= 1; i++) { circle(i * r * .24, -r * .9 - (i ? 0 : r * .1), r * .22); ctx.fill(); }
   circle(0, 0, r); ctx.fill(); ctx.strokeStyle = F.dark; ctx.lineWidth = 3; ctx.stroke();
   ctx.fillStyle = F.belly; ctx.beginPath(); ctx.ellipse(0, r * .4, r * .6, r * .42, 0, 0, Math.PI * 2); ctx.fill();
   const c = Math.cos(-ang), s = Math.sin(-ang), len = Math.hypot(lx, ly) || 1;
