@@ -317,6 +317,50 @@ const LEVELS = [
       for (let k = 0; k < 3; k++) b.box(1000, G - k * 60, 60, 'stone'); b.gloop(1000, G - 180, 22);
       b.gloop(1120, G, 22);
   } },
+  { name: 'Pillow Fort', fluffs: ['pip', 'tri', 'pip', 'zip'], build(b) {
+      for (const x of [1000, 1160, 1320]) { b.gloop(x, G, 22); const t = b.frame(x, G, 140, 80, 'wood'); if (x === 1160) b.gloop(x, t, 22); }
+  } },
+  { name: 'Ice Cube Tray', fluffs: ['tri', 'tri', 'pip'], build(b) {
+      for (const x of [1000, 1100, 1200, 1300, 1400]) b.post(x, G, 100, 'ice');
+      for (const x of [1050, 1150, 1250, 1350]) b.gloop(x, G, 22);
+      b.plank(1200, G - 100, 440, 'ice'); b.gloop(1200, G - 122, 24);
+  } },
+  { name: 'Lookout Tower', fluffs: ['zip', 'boom', 'pip'], build(b) {
+      b.hill(1300, 640, 200);
+      b.gloop(1300, 640, 22); let t = b.frame(1300, 640, 120, 140, 'wood');
+      b.gloop(1300, t, 22); t = b.frame(1300, t, 120, 120, 'ice'); b.gloop(1300, t, 24);
+      b.box(1000, G, 60, 'ice'); b.gloop(1070, G, 22);
+  } },
+  { name: 'Stone Circle', fluffs: ['bonk', 'boom', 'tri'], build(b) {
+      for (const x of [1000, 1250]) { b.gloop(x, G, 24); const t = b.frame(x, G, 180, 140, 'stone'); b.gloop(x, t, 22); }
+      b.post(1450, G, 130, 'stone'); b.gloop(1510, G, 22);
+  } },
+  { name: 'Double Decker', fluffs: ['tri', 'zip', 'bonk', 'pip'], build(b) {
+      b.gloop(1100, G, 22); b.gloop(1300, G, 22); b.post(1200, G, 110, 'wood');
+      const t = b.frame(1200, G, 360, 110, 'wood', 'stone');
+      b.gloop(1100, t, 22); b.gloop(1300, t, 22); b.post(1200, t, 100, 'ice');
+      const t2 = b.frame(1200, t, 360, 100, 'ice', 'wood'); b.gloop(1200, t2, 26);
+  } },
+  { name: 'Teeter Towers', fluffs: ['pip', 'zip', 'tri'], build(b) {
+      for (const x of [1150, 1320]) { let t = b.frame(x, G, 70, 120, 'wood'); t = b.frame(x, t, 70, 120, 'ice'); b.gloop(x, t, 20); }
+      b.gloop(1235, G, 24);
+  } },
+  { name: 'Rolling Hills', fluffs: ['zip', 'tri', 'boom'], build(b) {
+      [[950, 740, 'ice'], [1200, 640, 'wood'], [1450, 700, 'stone']].forEach(([x, top, m]) => {
+        b.hill(x, top, 150); b.post(x - 45, top, 90, m); b.gloop(x + 15, top, 22);
+      });
+  } },
+  { name: 'Frozen Keep', fluffs: ['boom', 'tri', 'bonk', 'zip'], build(b) {
+      b.post(1000, G, 180, 'stone'); b.post(1450, G, 180, 'stone');
+      b.gloop(1070, G, 22); b.gloop(1380, G, 22);
+      b.gloop(1225, G, 24); const t = b.frame(1225, G, 200, 120, 'ice', 'stone'); b.gloop(1225, t, 24);
+  } },
+  { name: 'The Great Gloop Party', fluffs: ['boom', 'tri', 'bonk', 'zip', 'boom'], build(b) {
+      b.hill(1350, 660, 300);
+      b.gloop(1290, 660, 22); b.gloop(1410, 660, 22); const t = b.frame(1350, 660, 240, 120, 'stone', 'wood');
+      b.gloop(1350, t, 26); const t2 = b.frame(1350, t, 160, 100, 'ice'); b.gloop(1350, t2, 30);
+      [[950, 'wood'], [1080, 'ice']].forEach(([x, m]) => { b.gloop(x, G, 22); const f = b.frame(x, G, 100, 90, m); b.gloop(x, f, 20); });
+  } },
 ];
 
 // ---------- Save data ----------
